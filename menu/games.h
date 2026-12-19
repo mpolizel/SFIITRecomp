@@ -110,7 +110,7 @@ static const GameDef g_game = {
 #elif defined(GAME_SF2T)
 static const GameDef g_game = {
     "STREET FIGHTER II", "TURBO", "STREET FIGHTER II TURBO", "Street Fighter II Turbo Recomp",
-    "StreetFighterIiTurboSNESRecomp.exe", "mpolizel/SFIITRecomp", "0.1.9", 0xa45cadd6u,
+    "StreetFighterIiTurboSNESRecomp.exe", "mpolizel/SFIITRecomp", "0.1.10", 0xa45cadd6u,
     2, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL, 0, NULL, NULL,
     {224, 120, 32}, {128, 56, 8}, {120, 72, 64},
