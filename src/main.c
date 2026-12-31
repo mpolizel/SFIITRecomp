@@ -44,6 +44,7 @@
 
 #include "config.h"
 #include "sf2t_update.h"
+#include "sf2t_achievements.h"
 #include <string.h>
 
 #ifdef RECOMP_LAUNCHER
@@ -177,6 +178,9 @@ static void Sf2tAfterConfig(void)
     Sf2tUpdateCheckOnStart(SNES_GAME_VERSION);
 }
 
+static void Sf2tRomLoaded(const uint8_t *rom, size_t size) { (void)rom; (void)size; Sf2tAchStart(); }
+static void Sf2tAfterFrame(const SnesDesktopHostFrameStats *stats) { (void)stats; Sf2tAchFrame(); }
+
 static const SnesDesktopHostGame kGameHost = {
     .display_name        = "Street Fighter II Turbo",
     .window_title        = "Street Fighter II Turbo",
@@ -190,6 +194,9 @@ static const SnesDesktopHostGame kGameHost = {
     .num_players         = 2,
     .shader_supported    = 1,
     .after_config        = Sf2tAfterConfig,
+    .on_rom_loaded       = Sf2tRomLoaded,
+    .after_run_frame     = Sf2tAfterFrame,
+    .on_shutdown         = Sf2tAchStop,
 #ifdef RECOMP_LAUNCHER
     .configure_launcher  = Sf2tConfigureLauncher,
 #endif
